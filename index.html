@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#fbf3ee" />
+<title>Happy Birthday ♡</title>
+<meta name="description" content="A little corner of the internet, made only for you." />
+<meta property="og:title" content="Happy Birthday, Vishakha ♡" />
+<meta property="og:description" content="Something made only for you." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- SEALED ENVELOPE INTRO -->
+<div class="intro" id="intro" role="dialog" aria-label="Open your birthday letter">
+  <div class="intro-bg" aria-hidden="true"></div>
+  <div class="stack">
+    <p class="for" id="introFor"></p>
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <span class="l-top" id="introTop"></span>
+        <span class="l-heart">♥</span>
+        <span class="l-bot" id="introBottom"></span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button class="seal" id="seal" aria-label="Open the envelope"><span>♥</span></button>
+    </div>
+    <p class="intro-hint" id="introHint"></p>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="dots-nav" id="dotsNav" aria-label="Page sections"></nav>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Back to top"><span id="brandName"></span> <i>♡</i></a>
+  <nav class="links" id="links" aria-label="Sections">
+    <a href="#letter">Letter</a>
+    <a href="#story">Story</a>
+    <a href="#us">Us</a>
+    <a href="#vouchers-sec">Gifts</a>
+    <a href="#letters">Open when</a>
+    <a href="#reasons">Reasons</a>
+    <a href="#wish">Wish</a>
+  </nav>
+  <div class="nav-right">
+    <button class="music" id="music" aria-pressed="false" aria-label="Toggle music">
+      <span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>
+      <span class="mlabel">Music</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true"></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <p class="eyebrow rise" style="--d:.1" id="heroEyebrow"></p>
+      <h1 class="hero-name rise wipe" style="--d:.25" id="heroName"></h1>
+      <p class="hero-tag rise" style="--d:.7" id="heroTag"></p>
+      <p class="hero-date rise" style="--d:.85" id="heroDate"></p>
+      <a class="btn rise" style="--d:1" href="#letter">Begin <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art rise" style="--d:.3" aria-hidden="true">
+      <div class="orb o1"></div><div class="orb o2"></div>
+      <div class="arch" id="heroArch">
+        <div class="mono"><span class="ma" id="monoA"></span><span class="amp">&amp;</span><span class="mb" id="monoB"></span></div>
+        <p class="mline" id="monoLine"></p><p class="msub" id="monoSub"></p>
+      </div>
+      <div class="sticker s1">♥</div><div class="sticker s2">✦</div>
+      <div class="script-note">forever &amp; always</div>
+    </div>
+    <a class="scroll-cue" href="#letter" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true"></div>
+  <!-- TOGETHER COUNTER (hidden unless a date is set) -->
+  <section class="section together" id="together" hidden>
+    <div class="wrap center">
+      <p class="eyebrow reveal" id="togetherEyebrow"></p>
+      <h2 class="reveal" id="togetherTitle"></h2>
+      <div class="counters reveal" id="counters">
+        <div class="ct"><b id="cDays">0</b><span>Days</span></div>
+        <div class="ct"><b id="cHours">0</b><span>Hours</span></div>
+        <div class="ct"><b id="cMins">0</b><span>Minutes</span></div>
+        <div class="ct"><b id="cSecs">0</b><span>Seconds</span></div>
+      </div>
+      <p class="ymd reveal" id="ymd"></p>
+      <div class="facts reveal" id="facts"></div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="section letter" id="letter">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">A note</p>
+      <h2 class="reveal" id="letterTitle"></h2>
+      <div class="paper reveal">
+        <div id="letterBody"></div>
+        <p class="signoff" id="letterSignoff"></p>
+        <p class="signature" id="letterSignature"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal">Memories</p>
+        <h2 class="reveal" id="storyTitle"></h2>
+        <p class="sub reveal" id="storySub"></p>
+      </header>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- US (flip cards) -->
+  <section class="section us" id="us">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal">Us</p>
+        <h2 class="reveal" id="usTitle"></h2>
+        <p class="sub reveal" id="usSub"></p>
+      </header>
+      <div class="flips" id="flips"></div>
+    </div>
+  </section>
+  <!-- VOUCHERS + SOMEDAY -->
+  <section class="section vouchers" id="vouchers-sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal" id="vcEyebrow"></p>
+        <h2 class="reveal" id="vcTitle"></h2>
+        <p class="sub reveal" id="vcSub"></p>
+      </header>
+      <div class="vgrid" id="vouchers"></div>
+      <div class="someday reveal">
+        <h3 id="sdTitle"></h3>
+        <p class="sub" id="sdSub"></p>
+        <ul class="sdlist" id="someday"></ul>
+      </div>
+    </div>
+  </section>
+  <!-- OPEN WHEN -->
+  <section class="section letters" id="letters">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal" id="owEyebrow"></p>
+        <h2 class="reveal" id="owTitle"></h2>
+        <p class="sub reveal" id="owSub"></p>
+      </header>
+      <div class="env-grid" id="envGrid"></div>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="section reasons" id="reasons">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal">Little things</p>
+      <h2 class="reveal" id="reasonsTitle"></h2>
+      <p class="sub reveal" id="reasonsSub"></p>
+      <div class="jar reveal">
+        <button class="jar-heart" id="jarBtn" aria-label="Show another reason">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M23.6 0c-3.4 0-5.7 1.9-7.6 4.2C14.1 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.6 16 20.6 16 20.6s16-11 16-20.6C32 3.8 28.2 0 23.6 0z"/></svg>
+        </button>
+        <div class="reason-card" id="reasonCard" aria-live="polite">
+          <span class="reason-no" id="reasonNo"></span>
+          <p id="reasonText"></p>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <p class="hint" id="reasonHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECRETS -->
+  <section class="section secrets" id="secrets">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal" id="scEyebrow"></p>
+        <h2 class="reveal" id="scTitle"></h2>
+      </header>
+      <div class="sc-grid">
+        <div class="sc-card reveal">
+          <h3 id="mtTitle"></h3>
+          <button class="meter" id="meter" aria-label="Press and hold to charge the heart">
+            <svg viewBox="0 0 32 29" aria-hidden="true"><defs><clipPath id="hc"><path d="M23.6 0c-3.4 0-5.7 1.9-7.6 4.2C14.1 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.6 16 20.6 16 20.6s16-11 16-20.6C32 3.8 28.2 0 23.6 0z"/></clipPath></defs>
+              <path class="m-bg" d="M23.6 0c-3.4 0-5.7 1.9-7.6 4.2C14.1 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.6 16 20.6 16 20.6s16-11 16-20.6C32 3.8 28.2 0 23.6 0z"/>
+              <g clip-path="url(#hc)"><rect class="m-fill" id="mFill" x="0" y="29" width="32" height="30"/></g>
+            </svg>
+            <span class="m-pct" id="mPct">0%</span>
+          </button>
+          <p class="hint" id="mtHint"></p>
+          <p class="m-done" id="mtDone" hidden></p>
+        </div>
+        <div class="sc-card reveal">
+          <h3 id="scrTitle"></h3>
+          <div class="scratch" id="scratch">
+            <div class="scr-msg" id="scrMsg"></div>
+            <canvas id="scrCanvas" aria-label="Scratch card"></canvas>
+          </div>
+          <p class="hint" id="scrHint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- QUIZ -->
+  <section class="section quiz" id="quiz">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal" id="qzEyebrow"></p>
+      <h2 class="reveal" id="qzTitle"></h2>
+      <p class="sub reveal" id="qzSub"></p>
+      <div class="qz reveal" id="qz" aria-live="polite"></div>
+    </div>
+  </section>
+  <!-- WISH -->
+  <section class="section wish" id="wish">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal">Make a wish</p>
+      <h2 class="reveal" id="wishTitle"></h2>
+      <p class="sub reveal" id="wishSub"></p>
+
+      <div class="cake reveal" id="cake">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="candles" id="candles">
+          <button class="candle" aria-label="Candle"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>
+          <button class="candle" aria-label="Candle"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>
+          <button class="candle" aria-label="Candle"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>
+        </div>
+        <div class="tier t3"><i></i></div>
+        <div class="tier t2"><i></i></div>
+        <div class="tier t1"></div>
+        <div class="plate"></div>
+      </div>
+
+      <div class="wish-actions reveal">
+        <button class="btn" id="blowBtn">Blow out the candles</button>
+        <button class="btn soft" id="micBtn">🎤 Blow for real</button>
+      </div>
+      <p class="hint" id="micHint"></p>
+
+      <div class="after" id="after" hidden>
+        <h3 id="afterTitle"></h3>
+        <p id="afterText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="closing">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="cons" id="cons" aria-hidden="true"></div>
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal">Always</p>
+      <h2 class="big reveal" id="closingTitle"></h2>
+      <div id="closingLines"></div>
+      <p class="signature reveal" id="closingSign"></p>
+      <div class="close-actions reveal">
+        <a class="btn" id="replyBtn" href="#" hidden target="_blank" rel="noopener"></a>
+        <button class="btn ghost" id="again">Celebrate again ↻</button>
+      </div>
+    </div>
+    <footer>Made with love · <span id="footName"></span></footer>
+  </section>
+</main>
+
+<!-- opened letter modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="lb-close dark" id="mClose" aria-label="Close">✕</button>
+    <p class="eyebrow" id="mEyebrow"></p>
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <p class="signature" id="mSign"></p>
+  </div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<noscript><p style="padding:40px;text-align:center">Please turn on JavaScript to open your birthday surprise ♡</p></noscript>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

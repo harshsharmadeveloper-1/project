@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#fbf3ee" />
+<title>Happy Birthday ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Back to top"><span id="brandName"></span> <i>♡</i></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#letter">Letter</a>
+    <a href="#story">Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reasons">Reasons</a>
+    <a href="#wish">Wish</a>
+  </nav>
+  <button class="music" id="music" aria-pressed="false" aria-label="Toggle music">
+    <span class="bars" aria-hidden="true"><b></b><b></b><b></b></span>
+    <span class="mlabel">Music</span>
+  </button>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 class="hero-name" id="heroName"></h1>
+      <p class="hero-tag" id="heroTag"></p>
+      <p class="hero-date" id="heroDate"></p>
+      <a class="btn" href="#letter">Begin <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="arch" id="heroArch"><div class="ph"><span>♡</span></div></div>
+      <div class="orb o1"></div><div class="orb o2"></div>
+      <div class="sticker s1">♥</div><div class="sticker s2">✦</div>
+    </div>
+    <a class="scroll-cue" href="#letter" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- LETTER -->
+  <section class="section letter" id="letter">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">A note</p>
+      <h2 class="reveal" id="letterTitle"></h2>
+      <div class="paper reveal">
+        <div id="letterBody"></div>
+        <p class="signoff" id="letterSignoff"></p>
+        <p class="signature" id="letterSignature"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal">Memories</p>
+        <h2 class="reveal" id="storyTitle"></h2>
+        <p class="sub reveal" id="storySub"></p>
+      </header>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal">Gallery</p>
+        <h2 class="reveal" id="galleryTitle"></h2>
+        <p class="sub reveal" id="gallerySub"></p>
+      </header>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="section reasons" id="reasons">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal">Little things</p>
+      <h2 class="reveal" id="reasonsTitle"></h2>
+      <p class="sub reveal" id="reasonsSub"></p>
+      <div class="jar reveal">
+        <button class="jar-heart" id="jarBtn" aria-label="Show another reason">
+          <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M23.6 0c-3.4 0-5.7 1.9-7.6 4.2C14.1 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.6 16 20.6 16 20.6s16-11 16-20.6C32 3.8 28.2 0 23.6 0z"/></svg>
+        </button>
+        <div class="reason-card" id="reasonCard" aria-live="polite">
+          <span class="reason-no" id="reasonNo"></span>
+          <p id="reasonText"></p>
+        </div>
+        <p class="hint" id="reasonHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WISH -->
+  <section class="section wish" id="wish">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal">Make a wish</p>
+      <h2 class="reveal" id="wishTitle"></h2>
+      <p class="sub reveal" id="wishSub"></p>
+
+      <div class="cake reveal" id="cake">
+        <div class="candles" id="candles">
+          <button class="candle" data-i="0" aria-label="Candle"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>
+          <button class="candle" data-i="1" aria-label="Candle"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>
+          <button class="candle" data-i="2" aria-label="Candle"><span class="flame"></span><span class="wick"></span><span class="stick"></span></button>
+        </div>
+        <div class="tier t3"><i></i></div>
+        <div class="tier t2"><i></i></div>
+        <div class="tier t1"></div>
+        <div class="plate"></div>
+      </div>
+
+      <button class="btn" id="blowBtn">Blow out the candles</button>
+
+      <div class="after" id="after" hidden>
+        <h3 id="afterTitle"></h3>
+        <p id="afterText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="closing">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal">Always</p>
+      <h2 class="big reveal" id="closingTitle"></h2>
+      <div id="closingLines"></div>
+      <p class="signature reveal" id="closingSign"></p>
+      <button class="btn ghost reveal" id="again">Celebrate again ↻</button>
+    </div>
+    <footer>Made with love · <span id="footName"></span></footer>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+  <figure>
+    <img id="lbImg" alt="" />
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
