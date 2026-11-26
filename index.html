@@ -60,6 +60,22 @@
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
+<aside class="player" id="player" aria-label="Music player" hidden>
+  <div class="pl-top">
+    <div class="disc" id="disc" aria-hidden="true"><i></i></div>
+    <div class="pl-meta"><small>Now playing</small><b id="plTitle">—</b></div>
+  </div>
+  <div class="pl-bar" id="plBar" role="slider" aria-label="Seek" tabindex="0"><i id="plFill"></i></div>
+  <div class="pl-time"><span id="plCur">0:00</span><span id="plDur">0:00</span></div>
+  <div class="pl-ctrl">
+    <button id="plShuf" aria-label="Shuffle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+    <button id="plPrev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5v14"/></svg></button>
+    <button id="plPlay" class="big" aria-label="Play"><svg viewBox="0 0 24 24" id="plIcon"><path d="M8 5v14l11-7z"/></svg></button>
+    <button id="plNext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg></button>
+    <button id="plClose" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <ul class="pl-list" id="plList"></ul>
+</aside>
 <div class="menu" id="menu" aria-hidden="true"></div>
 
 <main id="top">

@@ -485,7 +485,7 @@
 
     var micStream = null, micRAF = 0, micCtx = null
     function stopMic() {
-      cancelAnimationFrame(micRAF)
+      cancelAnimationFrame(micRAF); if (window.__music) window.__music.duck(false)
       if (micStream) { micStream.getTracks().forEach(function (t) { t.stop() }); micStream = null }
       if (micCtx) { try { micCtx.close() } catch (e) { /* ignore */ } micCtx = null }
       micBtn.classList.remove('live'); if (!done) micBtn.textContent = '🎤 Blow for real'
@@ -494,7 +494,7 @@
       if (micStream) { stopMic(); micHint.textContent = ''; return }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { micHint.textContent = 'This browser cannot use the microphone here. Just tap the button instead ♡'; return }
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-        micStream = stream
+        micStream = stream; Music.duck(true)
         var AC = window.AudioContext || window.webkitAudioContext
         micCtx = new AC()
         var src = micCtx.createMediaStreamSource(stream), an = micCtx.createAnalyser(); an.fftSize = 1024; src.connect(an)
@@ -534,7 +534,7 @@
     }, { threshold: 0.45 }).observe($('#closing'))
 
     /* ---------- music (generated in the browser, nothing to download) ---------- */
-    var Music = (function () {
+    var Synth = (function () {
       var ctx, master, timer = null, next = 0, step = 0, on = false
       var chords = [[48, 55, 60, 64, 67], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [43, 50, 55, 59, 62]]
       var arp = [0, 2, 3, 4, 3, 2, 3, 1]
@@ -591,12 +591,85 @@
       return {
         isOn: function () { return on },
         toggle: function () { if (on) { stop(); return false } return start() },
-        chime: function () { if (!on || !ctx) return; var t = ctx.currentTime; [784, 1175, 1568].forEach(function (q, i) { tone(q, t + i * 0.07, 0.9, 0.05) }) },
-        cheer: function () { if (!on || !ctx) return; var t = ctx.currentTime; [523, 659, 784, 1046, 1318].forEach(function (q, i) { tone(q, t + i * 0.09, 1.4, 0.07) }) },
+        ensure: function () { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; if (!ctx) { ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination) } ctx.resume(); return true },
+        chime: function () { if (!ctx) return; var t = ctx.currentTime; [784, 1175, 1568].forEach(function (q, i) { tone(q, t + i * 0.07, 0.9, 0.05) }) },
+        cheer: function () { if (!ctx) return; var t = ctx.currentTime; [523, 659, 784, 1046, 1318].forEach(function (q, i) { tone(q, t + i * 0.09, 1.4, 0.07) }) },
       }
     })()
-    var mbtn = $('#music')
-    function setMusic(isOn) { mbtn.setAttribute('aria-pressed', String(!!isOn)) }
-    mbtn.addEventListener('click', function () { setMusic(Music.toggle()) })
+    /* ---------- music player (real songs from /songs, falls back to a soft generated tune) ---------- */
+    var M = S.music || { tracks: [] }, tracks = M.tracks || []
+    var audio = tracks.length ? new Audio() : null, ti = 0, shuffle = true, hist = [], wantOn = false, failed = 0
+    function mmss(t) { if (!isFinite(t)) return '0:00'; var m = Math.floor(t / 60), s2 = Math.floor(t % 60); return m + ':' + (s2 < 10 ? '0' : '') + s2 }
+    var player = $('#player'), plTitle = $('#plTitle'), plFill = $('#plFill'), plBar = $('#plBar'), plCur = $('#plCur'), plDur = $('#plDur'), plIcon = $('#plIcon'), disc = $('#disc'), plList = $('#plList'), mbtn = $('#music')
+    var ICON_PLAY = 'M8 5v14l11-7z', ICON_PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z'
+    function paintUI() {
+      var playing = audio ? !audio.paused : Synth.isOn()
+      mbtn.setAttribute('aria-pressed', String(playing)); disc.classList.toggle('spin', playing)
+      plIcon.innerHTML = '<path d="' + (playing ? ICON_PAUSE : ICON_PLAY) + '"/>'; $('#plPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play')
+      $$('li', plList).forEach(function (li, i) { li.classList.toggle('now', i === ti) })
+      if (tracks[ti]) plTitle.textContent = tracks[ti].title
+    }
+    function loadTrack(n, play, back) {
+      if (!back && audio.src) hist.push(ti)
+      ti = (n + tracks.length) % tracks.length
+      audio.src = encodeURI((M.folder || 'songs/') + tracks[ti].file)
+      plFill.style.transform = 'scaleX(0)'; plCur.textContent = '0:00'; plDur.textContent = '0:00'
+      paintUI()
+      if (play) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { paintUI() }) }
+    }
+    function nextIndex(dir) {
+      if (shuffle && tracks.length > 1) { var r; do { r = Math.floor(Math.random() * tracks.length) } while (r === ti); return r }
+      return ti + dir
+    }
+    if (audio) {
+      audio.preload = 'metadata'; audio.volume = 0.85
+      tracks.forEach(function (t, i) {
+        var li = el('li'), b = el('button', '', t.title); b.type = 'button'
+        li.appendChild(el('span', 'n', String(i + 1))); li.appendChild(b)
+        b.addEventListener('click', function () { loadTrack(i, true) }); li.insertBefore(li.lastChild, null)
+        plList.appendChild(li)
+      })
+      audio.addEventListener('play', paintUI); audio.addEventListener('pause', paintUI)
+      audio.addEventListener('ended', function () { loadTrack(nextIndex(1), true) })
+      audio.addEventListener('loadedmetadata', function () { plDur.textContent = mmss(audio.duration) })
+      audio.addEventListener('timeupdate', function () {
+        if (audio.duration) { plFill.style.transform = 'scaleX(' + (audio.currentTime / audio.duration).toFixed(4) + ')'; plCur.textContent = mmss(audio.currentTime) }
+      })
+      audio.addEventListener('error', function () {
+        // A song file is missing: skip it. If every song fails, use the generated tune instead.
+        failed++
+        if (failed >= tracks.length) { audio = null; plTitle.textContent = 'Soft background tune'; if (wantOn) Synth.toggle(); paintUI() } else loadTrack(ti + 1, true)
+      })
+      audio.addEventListener('playing', function () { failed = 0 })
+      loadTrack(Math.floor(Math.random() * tracks.length), false); hist = []
+      $('#plShuf').setAttribute('aria-pressed', 'true')
+    } else { plTitle.textContent = 'Soft background tune'; $('#plList').hidden = true }
+    var Music = {
+      isOn: function () { return audio ? !audio.paused : Synth.isOn() },
+      toggle: function () {
+        wantOn = !Music.isOn()
+        if (audio) { if (wantOn) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {}) } else audio.pause(); Synth.ensure(); return wantOn }
+        var r = Synth.toggle(); return r
+      },
+      chime: function () { if (Music.isOn()) { Synth.ensure(); Synth.chime() } },
+      cheer: function () { if (Music.isOn()) { Synth.ensure(); Synth.cheer() } },
+      duck: function (on) { if (audio) audio.volume = on ? 0.12 : 0.85 },
+    }
+    window.__music = Music
+    function setMusic() { paintUI() }
+    $('#plPlay').addEventListener('click', function () { Music.toggle(); paintUI() })
+    $('#plNext').addEventListener('click', function () { if (audio) loadTrack(nextIndex(1), !audio.paused || wantOn) })
+    $('#plPrev').addEventListener('click', function () { if (!audio) return; if (audio.currentTime > 4) audio.currentTime = 0; else if (hist.length) loadTrack(hist.pop(), !audio.paused || wantOn, true); else loadTrack(nextIndex(-1), !audio.paused || wantOn) })
+    $('#plShuf').addEventListener('click', function () { shuffle = !shuffle; this.setAttribute('aria-pressed', String(shuffle)) })
+    function seekTo(e) { if (!audio || !audio.duration) return; var r = plBar.getBoundingClientRect(); audio.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * audio.duration }
+    plBar.addEventListener('click', seekTo)
+    plBar.addEventListener('keydown', function (e) { if (!audio) return; if (e.key === 'ArrowRight') audio.currentTime += 5; if (e.key === 'ArrowLeft') audio.currentTime -= 5 })
+    function openPlayer(on) { player.hidden = !on; mbtn.setAttribute('aria-expanded', String(on)) }
+    mbtn.addEventListener('click', function (e) { e.stopPropagation(); openPlayer(player.hidden); if (!player.hidden) paintUI() })
+    $('#plClose').addEventListener('click', function () { openPlayer(false) })
+    document.addEventListener('click', function (e) { if (!player.hidden && e.target.isConnected && !player.contains(e.target) && !mbtn.contains(e.target)) openPlayer(false) })
+    window.addEventListener('keydown', function (e) { if (e.key === 'Escape') openPlayer(false) })
+    document.addEventListener('visibilitychange', function () { /* keep playing in background, like a normal music page */ })
+    paintUI()
   }
 })()

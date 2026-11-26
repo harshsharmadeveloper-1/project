@@ -35,6 +35,21 @@ window.SITE = {
   },
 
   marquee: { words: ['Happy Birthday', 'Vishakha', 'Made for you', 'Harsh ♡ Vishakha', 'Since 05.08.2026'] },
+  // Songs in the /songs folder. Edit titles, reorder, or remove lines freely.
+  music: {
+    folder: 'songs/',
+    tracks: [
+      { file: 'Dilruba-Dilnasheen-SnapYT.App.mp3', title: 'Dilruba Dilnasheen' },
+      { file: 'Thodi-Si-Daaru-SnapYT.App.mp3', title: 'Thodi Si Daaru' },
+      { file: 'Ed-Sheeran-SnapYT.App.mp3', title: 'Ed Sheeran' },
+      { file: 'Mera-Yaar-Lyric-SnapYT.App.mp3', title: 'Mera Yaar' },
+      { file: 'Dildara-Stand-SnapYT.App.mp3', title: 'Dildara (Stand By Me)' },
+      { file: 'Ve-Haaniyaan-SnapYT.App.mp3', title: 'Ve Haaniyaan' },
+      { file: 'Nazm-Nazm-SnapYT.App.mp3', title: 'Nazm Nazm' },
+      { file: 'Ishq-Bulaava-Full-SnapYT.App.mp3', title: 'Ishq Bulaava' },
+      { file: 'Tum-Se-Hi-SnapYT.App.mp3', title: 'Tum Se Hi' },
+    ],
+  },
   letter: {
     title: 'A letter for you',
     paragraphs: [
